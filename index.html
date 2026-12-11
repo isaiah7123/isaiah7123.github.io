@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Isaiah Swearingen portfolio</title>
-<meta name="claude:search" content="A one-page software engineering portfolio site with a projects gallery, skills, education and contact links. Each project has a line-drawn illustration, its tech stack, highlights and a link to its GitHub repository. Styled like a clean journal page in white and ultramarine, with a dashed screenshot-selection frame around the header.">
+<meta name="claude:search" content="A one-page software engineering portfolio site with a projects gallery, skills, education and contact links. Each project has a screenshot or illustration, its tech stack, highlights and a link to its GitHub repository. Styled like a clean journal page in white and ultramarine.">
 <meta name="description" content="Isaiah Swearingen: computer science student at UW Bothell building full-stack, serverless and desktop software.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE personal site for a job search: confident, quiet, specific
-   IDEA a screenshot tool's capture region (his app Myazo) framing the header, then a journal-like gallery of work
+   IDEA a journal-like gallery of work under a tinted intro panel
    PICTURE four one-ink line drawings, one per project, each showing what the project does
    COLOUR white ground, ink #14110f, ultramarine #1d2bd8, pale blue tint; night #0d0e18
    TYPE Spectral 500 display + Inter text
@@ -51,10 +51,7 @@ nav ul a:hover{color:var(--blue)}
 
 <style>
 .hero{padding:clamp(36px,6vw,80px) 0 clamp(28px,4vw,48px)}
-.cap{position:relative;border:2px dashed var(--blue);padding:clamp(24px,4vw,48px);background:linear-gradient(var(--tint),var(--tint)) padding-box}
-.cap i{position:absolute;width:12px;height:12px;background:var(--bg);border:2px solid var(--blue)}
-.cap i:nth-child(1){top:-7px;left:-7px}.cap i:nth-child(2){top:-7px;right:-7px}.cap i:nth-child(3){bottom:-7px;left:-7px}.cap i:nth-child(4){bottom:-7px;right:-7px}
-.size{position:absolute;top:-30px;right:0;font-size:13px;color:var(--bg);background:var(--blue);padding:2px 8px;border-radius:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{padding:clamp(24px,4vw,48px);background:var(--tint);border-radius:12px}
 .hero h1{font-size:clamp(40px,6.4vw,72px);max-width:12ch}
 .hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:58ch;margin:18px 0 0}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
@@ -65,8 +62,6 @@ nav ul a:hover{color:var(--blue)}
 </style>
 <header class="hero wrap" id="top">
   <div class="cap" id="cap">
-    <i></i><i></i><i></i><i></i>
-    <span class="size" id="size" aria-hidden="true">1180 × 360</span>
     <h1>Isaiah Swearingen</h1>
     <p class="lead">Computer science student at the University of Washington Bothell. I build full-stack and serverless apps on AWS, and desktop tools in Python.</p>
     <div class="links">
@@ -79,14 +74,17 @@ nav ul a:hover{color:var(--blue)}
 </header>
 
 <style>
-section{padding:clamp(32px,5vw,64px) 0}
+section.wrap{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(32px,5vw,64px)}
 .sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:28px}
 .sh h2{font-size:clamp(30px,3.6vw,42px)}
 .sh p{margin:0;color:var(--mute);max-width:52ch}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .card{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
 .art{background:var(--tint);color:var(--blue);aspect-ratio:16/9;border-bottom:1px solid var(--line)}
-.art svg{display:block;width:100%;height:100%}
+.art svg,.art img{display:block;width:100%;height:100%}
+.art img{object-fit:cover;object-position:top center}
+.art.icon{background:#2e302c}
+.art.icon img{object-fit:contain;image-rendering:pixelated;padding:12px}
 .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
 .card h3{font-size:26px}
 .kind{font-size:14px;color:var(--mute);margin-top:-6px}
@@ -167,16 +165,16 @@ footer small{display:block;margin-top:28px;opacity:.8;font-size:13px;width:100%}
 const P=[
  {name:"Myazo",kind:"Windows screenshot and screen-recording app · 2026",tags:["Python","PySide6","OpenCV","Win32 API","ffmpeg","GitHub Actions"],
   pts:["Local-only alternative to cloud capture tools: region, window and full-screen capture, video with system and mic audio, and a searchable media library.","Instant replay keeps the last N seconds of video and audio in rolling buffers on background threads, then encodes them with ffmpeg on a hotkey.","Each version tag builds a PyInstaller app and NSIS installer in GitHub Actions and publishes it with a SHA-256 checksum."],
-  repo:"https://github.com/isaiah7123/Myazo",art:"myazo"},
+  repo:"https://github.com/isaiah7123/Myazo",art:"myazo",img:"images/myazo.png",alt:"Myazo's media library window with screenshot thumbnails and Capture, Record and Save replay buttons"},
  {name:"CloudStore",kind:"Cloud file storage web app · 2026",tags:["React","TypeScript","AWS Lambda","API Gateway","S3","Cognito"],
   pts:["Full-stack app with a serverless API; Cognito sign-in and a JWT authorizer scope every request to the user's own S3 prefix.","Files move through S3 presigned URLs instead of the API, with an optional Glacier Instant Retrieval tier for rarely used files.","Drag-and-drop folder uploads, a nested folder tree, search, and bulk download and delete."],
-  repo:"https://github.com/isaiah7123/cloudstore",art:"cloud"},
+  repo:"https://github.com/isaiah7123/cloudstore",art:"cloud",img:"images/cloudstore.png",alt:"CloudStore landing page with an upload panel for files and folders"},
  {name:"GameShelf",kind:"Video game tracker · team of three · 2026",tags:["JavaScript","AWS","PostgreSQL","IGDB API","Steam Web API"],
   pts:["Lets players track, rate, favorite and take notes on games, with Steam library import.","I designed the serverless backend: S3 and CloudFront hosting, Cognito sign-in, and Lambda endpoints querying PostgreSQL on RDS.","A daily EventBridge job pulls newly released games from IGDB into the database."],
   repo:"",art:"shelf"},
  {name:"Project Zomboid mod, built with BMAD",kind:"AI-driven development in Claude Code · 2026",tags:["Lua","Python","Blender","Claude Code","BMAD"],
   pts:["Took a mod from idea to Steam Workshop release with the BMAD workflow: product brief, specs, then story-by-story build and review.","Checked AI-written code with a PowerShell runner that boots a headless server and fails on any error.","Generated game-ready models and icons with a headless Blender pipeline."],
-  repo:"https://github.com/isaiah7123/WaltherPPKS",art:"flow"}
+  repo:"https://github.com/isaiah7123/WaltherPPKS",art:"flow",img:"images/ppk.png",alt:"In-game icon for the Walther PPK/S pistol, suppressor and .380 ACP ammo",icon:true}
 ];
 const s='fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"';
 const f='fill="var(--bg)"';
@@ -195,9 +193,7 @@ const ART={
  <path d="M144 50a40 22 0 0 1 72 0" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M212 44l4 6-7 1" ${s}/><text x="180" y="30" text-anchor="middle" font-size="12" font-family="Inter,sans-serif" fill="currentColor">review loop</text></svg>`
 };
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById('grid').innerHTML=P.map(p=>`<article class="card"><div class="art">${ART[p.art]}</div><div class="body"><h3>${esc(p.name)}</h3><div class="kind">${esc(p.kind)}</div><ul class="tags">${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><ul class="pts">${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="more">${p.repo?`<a href="${esc(p.repo)}">View code →</a>`:`<span>Team repository</span>`}</div></div></article>`).join('');
-const cap=document.getElementById('cap'),size=document.getElementById('size');
-const ro=new ResizeObserver(()=>{size.textContent=`${Math.round(cap.offsetWidth)} × ${Math.round(cap.offsetHeight)}`});ro.observe(cap);
+document.getElementById('grid').innerHTML=P.map(p=>`<article class="card"><div class="art${p.icon?' icon':''}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy">`:ART[p.art]}</div><div class="body"><h3>${esc(p.name)}</h3><div class="kind">${esc(p.kind)}</div><ul class="tags">${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><ul class="pts">${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="more">${p.repo?`<a href="${esc(p.repo)}">View code →</a>`:`<span>Team repository</span>`}</div></div></article>`).join('');
 }
 </script>
 </body>
